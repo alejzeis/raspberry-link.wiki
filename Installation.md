@@ -71,3 +71,6 @@ If your device simply **has a camera** and **doesn't run the controller software
 ```sudo systemctl enable raspberrylink-agent```
 
 If your device is **both** the controller and has a camera attached, enable both from above.
+
+### 4. Configure
+Now visit the [configuration page](https://github.com/jython234/raspberry-link/wiki/Configuration) to make the features you want are enabled and set up.
