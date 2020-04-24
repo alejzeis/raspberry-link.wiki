@@ -13,9 +13,9 @@ The first step is to download one of the .deb files from one of the [releases](h
 ```sudo apt install ./[downloaded file name]```
 
 ### 2. Installing runtime dependencies
-raspberry-link depends on the [python-OBD library](https://github.com/brendan-w/python-OBD), which isn't installable using apt. We need to use pip:
+raspberry-link depends on the [python-OBD library](https://github.com/brendan-w/python-OBD) and [dbus-python](https://pypi.org/project/dbus-python/), which isn't installable using apt. We need to use pip:
 ```
-pip3 install obd
+pip3 install obd dbus-python
 ```
 
 If you get an error that pip isn't found, you'll have to install it:
@@ -26,7 +26,8 @@ The next step is dependent on what kind of features you want the raspberrylink i
 ### 2a. Handsfree call Support
 **Skip this step if you don't need handsfree call support, or if the device is only running the agent, not the server**
 
-We'll need to install a few other packages and then compile ```bluealsa``` from source. If you want high-quality audio then we will also have to compile ```fdk-aac```. First install the following dependencies
+We'll need to install a few other packages and then compile ```bluealsa``` from source. If you want high-quality audio then we will also have to compile ```fdk-aac```. First install the following dependencies:
+
 ```sudo apt install ofono git automake build-essential libtool pkg-config libasound2-dev libbluetooth-dev libdbus-1-dev libglib2.0-dev libsbc-dev```
 
 Next you'll probably want to create a directory in which you'll download the source code for bluealsa and fdk-aac.
