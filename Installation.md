@@ -65,8 +65,11 @@ All done!
 ### 3. Enable SystemD Services
 In order for the program to run on boot, you'll need to enable the services. This will depend on what your device is meant to do.
 
-If your device is the **controller**, enable the server:
-```sudo systemctl enable raspberrylink-server```
+If your device is the **controller**, enable the server and the audio service:
+```
+sudo systemctl enable raspberrylink-audio
+sudo systemctl enable raspberrylink-server
+```
 
 If your device simply **has a camera** and **doesn't run the controller software**, enable the agent:
 ```sudo systemctl enable raspberrylink-agent```
