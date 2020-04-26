@@ -21,7 +21,8 @@ pip3 install obd dbus-python
 If you get an error that pip isn't found, you'll have to install it:
 ```sudo apt install python3-pip```
 
-The next step is dependent on what kind of features you want the raspberrylink installation to support. If you want *handsfree call support*, follow the next step. If not, skip it
+The next step is dependent on what kind of features you want the raspberrylink installation to support. If you want *handsfree call support*, follow the next step. If not, skip it and install bluealsa from your package manager:
+```sudo apt install bluealsa```
 
 ### 2a. Handsfree call Support
 **Skip this step if you don't need handsfree call support, or if the device is only running the agent, not the server**
