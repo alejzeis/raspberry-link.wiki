@@ -63,6 +63,8 @@ sudo make install
 
 All done!
 
+**Make sure to enable handsfree in the [configuration](https://github.com/jython234/raspberry-link/wiki/Configuration)**
+
 ### 3. Enable SystemD Services
 In order for the program to run on boot, you'll need to enable the services. This will depend on what your device is meant to do.
 
