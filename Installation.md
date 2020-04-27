@@ -15,7 +15,7 @@ The first step is to download one of the .deb files from one of the [releases](h
 ### 2. Installing runtime dependencies
 raspberry-link depends on the [python-OBD library](https://github.com/brendan-w/python-OBD) and [dbus-python](https://pypi.org/project/dbus-python/), which isn't installable using apt. We need to use pip:
 ```
-pip3 install obd dbus-python
+sudo pip3 install obd dbus-python
 ```
 
 If you get an error that pip isn't found, you'll have to install it:
