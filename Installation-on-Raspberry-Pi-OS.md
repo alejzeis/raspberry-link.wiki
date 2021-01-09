@@ -1,6 +1,5 @@
 ## In Progress
 ## Installation Instructions
-Before installing, one must decide what capabilities they want to have supported. All features will have the same install tasks, with the exception of *Handsfree Call Support*. If Handsfree call support is needed, then there needs to be some additional steps to install the correct dependencies, but don't worry, it'll be easy!
 
 ### 0. Ensure latest software is installed
 ```
@@ -8,25 +7,26 @@ sudo apt update
 sudo apt dist-upgrade
 ```
 
+### 0a. If bluealsa is installed, remove it
+The bluealsa in the debian package repository hasn't been compiled with AAC or OFono support, so it needs to compile and install it later.
+```
+sudo apt remove bluealsa
+```
+
 ### 1. Installing the Package
 The first step is to download one of the .deb files from one of the [releases](https://github.com/jython234/raspberry-link/releases). Once downloaded, install the package:
 ```sudo apt install ./[downloaded file name]```
 
 ### 2. Installing runtime dependencies
-raspberry-link depends on the [python-OBD library](https://github.com/brendan-w/python-OBD) and [dbus-python](https://pypi.org/project/dbus-python/), which isn't installable using apt. We need to use pip:
+raspberry-link depends on the [dbus-python](https://pypi.org/project/dbus-python/), which isn't installable using apt. We need to use pip:
 ```
-sudo pip3 install obd dbus-python
+sudo pip3 install dbus-python
 ```
 
 If you get an error that pip isn't found, you'll have to install it:
 ```sudo apt install python3-pip```
 
-The next step is dependent on what kind of features you want the raspberrylink installation to support. If you want *handsfree call support*, follow the next step. If not, skip it and install bluealsa from your package manager:
-```sudo apt install bluealsa```
-
-### 2a. Handsfree call Support
-**Skip this step if you don't need handsfree call support, or if the device is only running the agent, not the server**
-
+### 2a. Compiling Bluealsa
 We'll need to install a few other packages and then compile ```bluealsa``` from source. If you want high-quality audio then we will also have to compile ```fdk-aac```. First install the following dependencies:
 
 ```sudo apt install ofono git automake build-essential libtool pkg-config libasound2-dev libbluetooth-dev libdbus-1-dev libglib2.0-dev libsbc-dev```
@@ -56,22 +56,26 @@ A more in-depth instruction page can be seen [here](https://github.com/Arkq/blue
 cd bluez-alsa
 autoreconf --install
 mkdir build && cd build
-../configure --enable-ofono --enable-aac --enable-upower
+../configure --enable-ofono --enable-aac
 make
 sudo make install
 ```
 
 All done!
 
-**Make sure to enable handsfree in the [configuration](https://github.com/jython234/raspberry-link/wiki/Configuration)**
+### 3. Copy and Enable ```systemd``` Services
+RaspberryLink comes with systemd service files and OpenRC ones. Raspberry Pi OS uses systemd, so all we need to do is copy the files over to the correct directory and then enable them using ```systemctl```
 
-### 3. Enable SystemD Services
+First copy the two service files:
+```
+sudo cp /opt/raspberrylink/service-files/* /etc/systemd/system/
+```
+
 In order for the program to run on boot, you'll need to enable the services. This will depend on what your device is meant to do.
 
-If your device is the **controller**, enable the server and the audio service:
+If your device is the **controller**, enable the server:
 ```
-sudo systemctl enable raspberrylink-audio
-sudo systemctl enable raspberrylink-server
+sudo systemctl enable raspberrylink
 ```
 
 If your device simply **has a camera** and **doesn't run the controller software**, enable the agent:
@@ -80,4 +84,4 @@ If your device simply **has a camera** and **doesn't run the controller software
 If your device is **both** the controller and has a camera attached, enable both from above.
 
 ### 4. Configure
-Now visit the [configuration page](https://github.com/jython234/raspberry-link/wiki/Configuration) to make the features you want are enabled and set up.
+There's a couple things that need to be checked and/or set in the configuration file, which is detailed on the [configuration page](https://github.com/jython234/raspberry-link/wiki/Configuration)
