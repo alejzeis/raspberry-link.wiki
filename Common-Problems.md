@@ -1,0 +1,2 @@
+- I can't hear any call audio using a USB bluetooth dongle
+  - If you're sure you have the call audio support enabled in the config file and you're using a dongle by Plugable, then [this](https://kb.plugable.com/bluetooth/outdated-solving-hfp-hsp-and-a2dp-profile-issues-on-linux) might apply to you (it did for me). Follow the steps and then reboot, that should fix the issue.
