@@ -7,6 +7,8 @@ Configuration files are in the INI format. Sections are notated using brackets (
 ## Controller/Server Configuration
 The controller configuration is located at ```/etc/raspberrylink-server.conf```
 
+If you have a microphone and want to enable call support so calls go over bluetooth audio as well, you'll need to set the ```call-support-enabled``` entry to "yes". Make sure to also see the USB Audio page as well since you have a microphone.
+
 You can change various audio settings, such as the pi's output volume, the microphone input volume, and the Bluetooth device name that shows up when pairing.
 
 **If you're using a USB soundcard**, see [this page](https://github.com/jython234/raspberry-link/wiki/USB-Audio)
