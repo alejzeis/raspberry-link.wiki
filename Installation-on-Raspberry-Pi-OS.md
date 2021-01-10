@@ -66,9 +66,9 @@ All done!
 ### 3. Copy and Enable ```systemd``` Services
 RaspberryLink comes with systemd service files and OpenRC ones. Raspberry Pi OS uses systemd, so all we need to do is copy the files over to the correct directory and then enable them using ```systemctl```
 
-First copy the two service files:
+First copy the service file:
 ```
-sudo cp /opt/raspberrylink/service-files/* /etc/systemd/system/
+sudo cp /opt/raspberrylink/service-files/raspberrylink.service /etc/systemd/system/
 ```
 
 In order for the program to run on boot, you'll need to enable the services. This will depend on what your device is meant to do.
