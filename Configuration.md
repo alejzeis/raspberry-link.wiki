@@ -2,7 +2,7 @@
 
 Configuration files are in the INI format. Sections are notated using brackets ([sectionname]). 
 
-**Notice:** If you're not hearing any audio even though you're paired and playing something over bluetooth, your raspberry pi may be set to put audio through HDMI (which is default). You'll need to change it to Analog to get audio out of the analog 3.5mm jack, or use [USB audio.](https://github.com/jython234/raspberry-link/wiki/USB-Audio)**
+**Notice:** If you're not hearing any audio even though you're paired and playing something over bluetooth, your raspberry pi may be set to put audio through HDMI (which is default). See [this](https://raspberrypi.stackexchange.com/questions/112954/how-to-restore-audio-output-after-updating-raspbian-buster-on-pi4). You'll need to change it to Analog to get audio out of the analog 3.5mm jack, or use [USB audio.](https://github.com/jython234/raspberry-link/wiki/USB-Audio)**
 
 ## Controller/Server Configuration
 The controller configuration is located at ```/etc/raspberrylink-server.conf```
