@@ -13,7 +13,7 @@ You can change various audio settings, such as the pi's output volume, the micro
 
 **If you're using a USB soundcard**, see [this page](https://github.com/jython234/raspberry-link/wiki/USB-Audio)
 
-**If you're using a USB bluetooth adatper** you need to tell raspberrylink the bluetooth device's address. You can find this by running ```bluetoothctl list``` and find the corresponding device address (looks like a MAC address). Then input that same address into the ```bt-adapter-address``` entry in the configuration file.
+**If you're using a USB bluetooth adapter** you need to tell raspberrylink the bluetooth device's address. You can find this by running ```bluetoothctl list``` and find the corresponding device address (looks like a MAC address). Then input that same address into the ```bt-adapter-address``` entry in the configuration file.
 
 ## Agent Configuration
 The agent configuration file is stored in ```/etc/raspberrylink-agent.conf```
