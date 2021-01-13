@@ -32,8 +32,11 @@ We'll need to install a few other packages and then compile ```bluealsa``` from 
 ```sudo apt install ofono git automake build-essential libtool pkg-config libasound2-dev libbluetooth-dev libdbus-1-dev libglib2.0-dev libsbc-dev```
 
 Next you'll probably want to create a directory in which you'll download the source code for bluealsa and fdk-aac.
+
 ```mkdir raspilink-deps && cd raspilink-deps```
+
 Now we'll clone bluealsa and fdk-aac
+
 ```
 git clone https://github.com/mstorsjo/fdk-aac
 git clone https://github.com/Arkq/bluez-alsa
