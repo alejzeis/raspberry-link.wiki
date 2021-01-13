@@ -99,7 +99,7 @@ rc-update add raspberrylink
 ### 7. Final Touches on diskless systems
 In order for bluetooth to remember paired devices a link needs to be created from ```/var/lib/bluetooth``` to the storage device. The same thing also needs to be done for ```/var/cache/raspberrylink-last-device```
 
-The following assumes your storage device is mounted at ```/mount/sda1```, replace with whatever is specific to your configuration.
+The following assumes your storage device is mounted at ```/mount/sda1```, replace with whatever is specific to your configuration. It also assumes it's set to mount as read-write. If it's readonly then you will need to either change it, or use a different partition and link the following to that partition.
 ```
 mkdir /media/sda1/bluetooth
 ln -s /media/sda1/bluetooth /var/lib/bluetooth
