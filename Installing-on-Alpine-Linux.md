@@ -112,3 +112,6 @@ lbu inc /var/cache/raspberrylink-last-device
 ```
 
 Then finally commit everything that has been done so far: ```lbu commit```
+
+### 8. Configuration
+There's a couple things that need to be checked and/or set in the configuration file, which is detailed on the [configuration page](https://github.com/jython234/raspberry-link/wiki/Configuration). Make sure to ```lbu commit``` when done editing the configuration file if your system is running in diskless mode.
