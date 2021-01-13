@@ -56,7 +56,7 @@ apk del autoconf automake
 
 ### 3b. Install Runtime Dependencies
 ```
-apk add python3 python3-dev py3-pip ofono dbus dbus-openrc dbus-libs bluez bluez-libs alsa-lib alsa-tools glib sbc cairo-dev gobject-introspection gobject-introspection-dev
+apk add python3 python3-dev py3-pip alsa-utils ofono dbus dbus-openrc dbus-libs bluez bluez-libs alsa-lib alsa-tools glib sbc cairo-dev gobject-introspection gobject-introspection-dev
 ```
 
 ### 4. Install RaspberryLink
@@ -95,4 +95,20 @@ rc-update add ofono
 rc-update add dbus
 rc-update add raspberrylink
 ```
+
+### 7. Final Touches on diskless systems
+In order for bluetooth to remember paired devices a link needs to be created from ```/var/lib/bluetooth``` to the storage device. The same thing also needs to be done for ```/var/cache/raspberrylink-last-device```
+
+The following assumes your storage device is mounted at ```/mount/sda1```, replace with whatever is specific to your configuration.
 ```
+mkdir /media/sda1/bluetooth
+ln -s /media/sda1/bluetooth /var/lib/bluetooth
+
+touch /media/sda1/raspberrylink-last-device
+ln -s /media/sda1/raspberrylink-last-device /var/cache/raspberrylink-last-device
+
+lbu inc /var/lib/bluetooth
+lbu inc /var/cache/raspberrylink-last-device
+```
+
+Then finally commit everything that has been done so far: ```lbu commit```
