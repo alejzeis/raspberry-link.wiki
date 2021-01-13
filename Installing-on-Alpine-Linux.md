@@ -8,9 +8,21 @@ apk update
 apk upgrade
 ```
 
-## 0a. Expand Filesystem and create swapfile
+### 0a. Expand Filesystem and create swapfile
 **If you're not running in diskless mode then skip to the next step.**
-TODO
+Since diskless mode leaves us with running the system from RAM, we'll need to temporarily expand the filesystem and create a swapfile so we have enough memory to complete compiling and installing packages.
+
+Create the swapfile. Assuming your drive that holds apk-cache and ```lbu-data``` is at /media/sda1, change this to whatever is specific to your installation
+```
+dd if=/dev/zero of=/media/sda1/swapfile bs=1M count=784
+mkswap /media/sda1/swapfile
+swapon /media/sda1/swapfile
+```
+
+Expand filesystem to 450MB:
+```
+mount -o remount,size=450M /
+```
 
 ### 1. Install Build Dependencies
 The following dependencies are required for building bluealsa.
@@ -44,11 +56,43 @@ apk del autoconf automake
 
 ### 3b. Install Runtime Dependencies
 ```
-apk add python3 py3-pip ofono dbus dbus-openrc dbus-libs bluez alsa-lib alsa-tools glib sbc cairo-dev
+apk add python3 python3-dev py3-pip ofono dbus dbus-openrc dbus-libs bluez bluez-libs alsa-lib alsa-tools glib sbc cairo-dev gobject-introspection gobject-introspection-dev
 ```
 
 ### 4. Install RaspberryLink
 Install raspberrylink using Pip. No-binary is needed due to wheel distributions not supporting absolute paths for data files:
 ```
 pip3 install --no-binary :all: raspberrylink
+```
+
+### 4a. Include directories to ```lbu```
+**If you're not running in diskless mode then skip to the next step.**
+
+Include the following:
+```
+lbu inc /usr/lib/python3.8/site-packages
+lbu inc /opt/raspberrylink
+lbu inc /usr/bin/raspilink
+lbu inc /usr/bin/raspilink-agent
+```
+
+### 5. Remove Unnecessary packages
+```
+apk del build-base gcc alsa-lib-dev bluez-dev dbus-dev git glib-dev gobject-introspection-dev python3-dev sbc-dev
+```
+
+### 6. Copy and enable OpenRC services
+First copy the OpenRC script from /opt/raspberrylink:
+```
+cp /opt/raspberrylink/service-files/raspberrylink /etc/init.d/
+chmod +x /etc/init.d/raspberrylink
+```
+
+Then enable the following:
+```
+rc-update add bluetooth
+rc-update add ofono
+rc-update add dbus
+rc-update add raspberrylink
+```
 ```
