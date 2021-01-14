@@ -45,7 +45,7 @@ If you're running diskless mode you'll need to tell ```lbu``` about bluealsa and
 ```
 lbu inc /usr/bin/bluealsa
 lbu inc /usr/bin/bluealsa-aplay
-
+lbu inc /usr/lib/alsa-lib
 ```
 
 ### 3a. Remove unnecessary packages
