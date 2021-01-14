@@ -72,7 +72,7 @@ Include the following:
 ```
 lbu inc /usr/lib/python3.8/site-packages
 lbu inc /opt/raspberrylink
-lbu inc /usr/bin/raspilink
+lbu inc /usr/bin/raspilink-server
 lbu inc /usr/bin/raspilink-agent
 ```
 
