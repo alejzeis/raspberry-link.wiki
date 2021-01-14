@@ -19,9 +19,9 @@ mkswap /media/sda1/swapfile
 swapon /media/sda1/swapfile
 ```
 
-Expand filesystem to 450MB:
+If your root filesystem tmpfs is less than 480MB, Expand filesystem to 480MB (this is temporary until next reboot):
 ```
-mount -o remount,size=450M /
+mount -o remount,size=480M /
 ```
 
 ### 1. Install Build Dependencies
