@@ -103,24 +103,20 @@ rc-update add raspberrylink
 lbu inc /etc/init.d/raspberrylink
 ```
 
-In order for bluetooth to remember paired devices a link needs to be created from ```/var/lib/bluetooth``` to the storage device. The same thing also needs to be done for ```/var/cache/raspberrylink-last-device```
-
-The following assumes your storage device is mounted at ```/mount/sda1```, replace with whatever is specific to your configuration. It also assumes it's set to mount as read-write. If it's readonly then you will need to either change it, or use a different partition and link the following to that partition.
-
-**NOTICE: If the filesystem for the storage device is FAT then the following won't work, BlueZ won't be able to create the directories that contain data of remembered paired devices (since they will use non-alphanumeric characters). As a result, try to use F2FS or another filesystem that will work instead.**
-
+In order for bluetooth to remember paired devices a link needs to be created from ```/var/lib/bluetooth``` to the storage device. An init script is included to automatically do this on boot. Copy the script over to ```/etc/init.d```:
 ```
-mkdir /media/sda1/bluetooth
-ln -s /media/sda1/bluetooth /var/lib/bluetooth
-
-touch /media/sda1/raspberrylink-last-device
-ln -s /media/sda1/raspberrylink-last-device /var/cache/raspberrylink-last-device
-
-lbu inc /var/lib/bluetooth
-lbu inc /var/cache/raspberrylink-last-device
+cp /opt/raspberrylink/service-files/raspberrylink-diskless-init /etc/init.d
+lbu inc /etc/init.d/raspberrylink-diskless-init
+rc-update add raspberrylink-diskless-init
 ```
+You'll need to open the file using a text editor and change the "STORAGE_DEVICE_PATH" variable to be the path to your mounted storage device, as it might be different.
 
-Then finally commit everything that has been done so far: ```lbu commit```
+**NOTICE: If the filesystem for the storage device is FAT then it won't work, BlueZ won't be able to create the directories that contain data of remembered paired devices (since they will use non-alphanumeric characters). As a result, try to use F2FS or another filesystem that will work instead.**
+
+Now the last-device cache file in the configuration file should be changed in ```/etc/raspberrylink-server.conf```
+At the end of the file, change the ```auto-reconnect-cache-file``` entry to point to a file on your persistent storage device. For example, if your device is mounted to ```/media/sda1``` then the value would be ```/media/sda1/raspberrylink-last-device```
+
+**Then finally commit everything that has been done so far: ```lbu commit```**
 
 ### 8. Configuration
 There's a couple things that need to be checked and/or set in the configuration file, which is detailed on the [configuration page](https://github.com/jython234/raspberry-link/wiki/Configuration). Make sure to ```lbu commit``` when done editing the configuration file if your system is running in diskless mode.
