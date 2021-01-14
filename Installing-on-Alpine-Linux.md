@@ -97,9 +97,18 @@ rc-update add raspberrylink
 ```
 
 ### 7. Final Touches on diskless systems
+```lbu``` by default exclude ```/etc/init.d``` so we need to tell it to include our raspberrylink service file:
+
+```
+lbu inc /etc/init.d/raspberrylink
+```
+
 In order for bluetooth to remember paired devices a link needs to be created from ```/var/lib/bluetooth``` to the storage device. The same thing also needs to be done for ```/var/cache/raspberrylink-last-device```
 
 The following assumes your storage device is mounted at ```/mount/sda1```, replace with whatever is specific to your configuration. It also assumes it's set to mount as read-write. If it's readonly then you will need to either change it, or use a different partition and link the following to that partition.
+
+**NOTICE: If the filesystem for the storage device is FAT then the following won't work, BlueZ won't be able to create the directories that contain data of remembered paired devices (since they will use non-alphanumeric characters). As a result, try to use F2FS or another filesystem that will work instead.**
+
 ```
 mkdir /media/sda1/bluetooth
 ln -s /media/sda1/bluetooth /var/lib/bluetooth
