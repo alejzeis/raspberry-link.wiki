@@ -109,7 +109,7 @@ cp /opt/raspberrylink/service-files/raspberrylink-diskless-init /etc/init.d
 lbu inc /etc/init.d/raspberrylink-diskless-init
 rc-update add raspberrylink-diskless-init
 ```
-You'll need to open the file using a text editor and change the "STORAGE_DEVICE_PATH" variable to be the path to your mounted storage device, as it might be different.
+You'll need to open the file using a text editor and change the "STORAGE_DEVICE_PATH" variable to be the path to your mounted storage device, as it might be different. Make sure to create the directory if it doesn't exist.
 
 **NOTICE: If the filesystem for the storage device is FAT then it won't work, BlueZ won't be able to create the directories that contain data of remembered paired devices (since they will use non-alphanumeric characters). As a result, try to use F2FS or another filesystem that will work instead.**
 
