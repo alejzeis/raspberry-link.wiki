@@ -1,1 +1,1 @@
-For installing on Raspberry Pi OS (formerly known as Raspbian), see [this page](https://github.com/jython234/raspberry-link/wiki/Installation-on-Raspberry-Pi-OS)
+For installing on Raspberry Pi OS (formerly known as Raspbian), see [this page](https://github.com/alejzeis/raspberry-link/wiki/Installation-on-Raspberry-Pi-OS)
