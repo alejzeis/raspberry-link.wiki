@@ -11,7 +11,7 @@ If you have a microphone and want to enable call support so calls go over blueto
 
 You can change various audio settings, such as the pi's output volume, the microphone input volume, and the Bluetooth device name that shows up when pairing.
 
-**If you're using a USB soundcard**, see [this page](https://github.com/jython234/raspberry-link/wiki/USB-Audio)
+**If you're using a USB soundcard**, see [this page](https://github.com/alejzeis/raspberry-link/wiki/USB-Audio)
 
 **If you're using a USB bluetooth adapter** you need to tell raspberrylink the bluetooth device's address. You can find this by running ```bluetoothctl list``` and find the corresponding device address (looks like a MAC address). Then input that same address into the ```bt-adapter-address``` entry in the configuration file.
 
