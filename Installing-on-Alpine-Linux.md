@@ -121,4 +121,4 @@ At the end of the file, change the ```auto-reconnect-cache-file``` entry to poin
 ### 8. Configuration
 There's a couple things that need to be checked and/or set in the configuration file, which is detailed on the [configuration page](https://github.com/jython234/raspberry-link/wiki/Configuration). Make sure to ```lbu commit``` when done editing the configuration file if your system is running in diskless mode.
 
-You may need to apply [this fix](https://github.com/jython234/raspberry-link/wiki/Common-Problems#ofono-reject-sco-agent-not-registered) for call-support
+You may need to apply [this fix](https://github.com/alejzeis/raspberry-link/wiki/Common-Problems#ofono-reject-sco-agent-not-registered) for call-support
