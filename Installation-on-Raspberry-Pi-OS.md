@@ -14,7 +14,7 @@ sudo apt remove bluealsa
 ```
 
 ### 1. Installing the Package
-The first step is to download one of the .deb files from one of the [releases](https://github.com/jython234/raspberry-link/releases). Once downloaded, install the package:
+The first step is to download one of the .deb files from one of the [releases](https://github.com/alejzeis/raspberry-link/releases). Once downloaded, install the package:
 ```sudo apt install ./[downloaded file name]```
 
 ### 2. Installing runtime dependencies
@@ -87,4 +87,4 @@ If your device simply **has a camera** and **doesn't run the controller software
 If your device is **both** the controller and has a camera attached, enable both from above.
 
 ### 4. Configure
-There's a couple things that need to be checked and/or set in the configuration file, which is detailed on the [configuration page](https://github.com/jython234/raspberry-link/wiki/Configuration)
+There's a couple things that need to be checked and/or set in the configuration file, which is detailed on the [configuration page](https://github.com/alejzeis/raspberry-link/wiki/Configuration)
